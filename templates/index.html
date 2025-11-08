@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable Manager Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Buffer Class Manager</a>
+        </div>
+    </nav>
+    <div class="container mt-5">
+        <h1 class="mb-4">Welcome, Teacher!</h1>
+        <div class="row">
+            
+            <div class="col-md-6">
+                <div class="card shadow-sm p-4">
+                    <h5 class="card-title text-primary">Book a Buffer Class</h5>
+                    <p class="card-text">Select your name, the section, and the desired time slot to check for availability.</p>
+                    
+                    <form action="/check_availability" method="POST">
+                        
+                        <div class="mb-3">
+                            <label for="teacher_select" class="form-label">Your Name (Teacher)</label>
+                            <select id="teacher_select" name="teacher_id" class="form-select" required>
+                                {% for teacher in teachers %}
+                                <option value="{{ teacher.id }}">{{ teacher.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="section_select" class="form-label">Section to Book</label>
+                            <select id="section_select" name="section_id" class="form-select" required>
+                                {% for section in sections %}
+                                <option value="{{ section.id }}">{{ section.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="day_select" class="form-label">Desired Day</label>
+                            <select id="day_select" name="day" class="form-select" required>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label for="start_time" class="form-label">Start Time</label>
+                                <input type="time" name="start_time" class="form-control" value="09:00" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label for="end_time" class="form-label">End Time</label>
+                                <input type="time" name="end_time" class="form-control" value="10:00" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Check Availability</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm p-4">
+                    <h5 class="card-title text-secondary">Current System Summary</h5>
+                    <p>Total Teachers: <strong>{{ teachers|length }}</strong></p>
+                    <p>Total Sections: <strong>{{ sections|length }}</strong></p>
+                    <hr>
+                    <p class="text-muted">Once a buffer is booked, the schedules are immediately updated.</p>
+                </div>
+            </div>
+
+        </div>
+        <div class="mb-5">
+            <a href="/timetable/teacher" class="btn btn-secondary me-3">View Teacher Timetables</a>
+            <a href="/timetable/section" class="btn btn-secondary">View Section Timetables</a>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
