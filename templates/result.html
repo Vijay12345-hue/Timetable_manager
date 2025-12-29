@@ -14,47 +14,52 @@
     </nav>
     <div class="container mt-5">
         <div class="card p-4 shadow-lg">
-            {% if available %}
+            {% if status == 'success' %}
                 <div class="alert alert-success text-center" role="alert">
-                    <h4 class="alert-heading">✅ SLOT AVAILABLE!</h4>
-                    <p class="mb-0">The time slot is free for both the Section and the Teacher.</p>
+                    <h4 class="alert-heading">✅ Slot Booked</h4>
+                    <p class="mb-0">{{ message or 'Slot booked successfully.' }}</p>
                 </div>
-                
-                <h3 class="mb-3">Booking Details:</h3>
+                <h3 class="mb-3">Booking Details</h3>
                 <ul class="list-group mb-4">
                     <li class="list-group-item"><strong>Teacher:</strong> {{ teacher_name }}</li>
                     <li class="list-group-item"><strong>Section:</strong> {{ section_name }}</li>
                     <li class="list-group-item"><strong>Day:</strong> {{ day }}</li>
                     <li class="list-group-item"><strong>Time:</strong> {{ start }} - {{ end }}</li>
+                    <li class="list-group-item"><strong>Subject:</strong> {{ subject }}</li>
                 </ul>
-                
-                <form action="/book" method="POST">
-                    <input type="hidden" name="teacher_id" value="{{ teacher_id }}">
-                    <input type="hidden" name="section_id" value="{{ section_id }}">
-                    <input type="hidden" name="day" value="{{ day }}">
-                    <input type="hidden" name="start_time" value="{{ start }}">
-                    <input type="hidden" name="end_time" value="{{ end }}">
-                    <button type="submit" class="btn btn-success btn-lg w-100">CONFIRM AND BOOK BUFFER CLASS</button>
-                </form>
+                <a href="/timetable/teacher?id={{ teacher_id }}" class="btn btn-primary w-100 mb-2">View Teacher Timetable</a>
+                <a href="/timetable/section?id={{ section_id }}" class="btn btn-outline-primary w-100">View Section Timetable</a>
+
+            {% elif status == 'conflict' %}
+                <div class="alert alert-danger text-center" role="alert">
+                    <h4 class="alert-heading">❌ Conflict Detected</h4>
+                    <p class="mb-0">The requested slot is not available.</p>
+                </div>
+                <h3 class="text-danger">Reason</h3>
+                <p class="fs-5">{{ conflict_type }}</p>
+                <h3 class="mb-3">Requested Details</h3>
+                <ul class="list-group mb-4">
+                    <li class="list-group-item"><strong>Teacher:</strong> {{ teacher_name }}</li>
+                    <li class="list-group-item"><strong>Section:</strong> {{ section_name }}</li>
+                    <li class="list-group-item"><strong>Day:</strong> {{ day }}</li>
+                    <li class="list-group-item"><strong>Time:</strong> {{ start }} - {{ end }}</li>
+                    <li class="list-group-item"><strong>Subject:</strong> {{ subject }}</li>
+                </ul>
+                <a href="/" class="btn btn-secondary w-100">Try Another Time Slot</a>
+
+            {% elif status == 'error' %}
+                <div class="alert alert-warning text-center" role="alert">
+                    <h4 class="alert-heading">⚠️ Error</h4>
+                    <p class="mb-0">{{ error }}</p>
+                </div>
+                <a href="/" class="btn btn-secondary w-100">Go Back</a>
 
             {% else %}
-                <div class="alert alert-danger text-center" role="alert">
-                    <h4 class="alert-heading">❌ BOOKING FAILED!</h4>
-                    <p class="lead">The requested slot is **NOT** available.</p>
+                <div class="alert alert-info text-center" role="alert">
+                    <h4 class="alert-heading">ℹ️ No Result</h4>
+                    <p class="mb-0">No status provided. Return to booking.</p>
                 </div>
-                
-                <h3 class="text-danger">Reason for Conflict:</h3>
-                <p class="fs-5">{{ conflict_type }}</p>
-
-                <h3 class="mb-3">Details:</h3>
-                <ul class="list-group mb-4">
-                    <li class="list-group-item"><strong>Teacher:</strong> {{ teacher_name }}</li>
-                    <li class="list-group-item"><strong>Section:</strong> {{ section_name }}</li>
-                    <li class="list-group-item"><strong>Day:</strong> {{ day }}</li>
-                    <li class="list-group-item"><strong>Time:</strong> {{ start }} - {{ end }}</li>
-                </ul>
-
-                <a href="/" class="btn btn-secondary btn-lg w-100">Try Another Time Slot</a>
+                <a href="/" class="btn btn-secondary w-100">Return Home</a>
             {% endif %}
             
         </div>
